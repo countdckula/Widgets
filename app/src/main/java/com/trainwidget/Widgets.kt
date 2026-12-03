@@ -53,7 +53,7 @@ class RefreshWorker(private val ctx: Context, p: WorkerParameters) : Worker(ctx,
             val mgr = AppWidgetManager.getInstance(ctx)
             val ids = mgr.getAppWidgetIds(ComponentName(ctx, TrainWidget::class.java))
             val now = System.currentTimeMillis()
-            for (num in ids.mapNotNull { Store.train(ctx, it)?.first }.toSet()) {
+            for (num in ids.toList().mapNotNull { Store.train(ctx, it)?.first }.toSet()) {
                 val c = Store.cache(ctx, num)
                 if (c != null && now - c.first < 20_000L) continue   // ignore accidental double taps
                 try { Store.setCache(ctx, num, Api.live(ctx, num)); Store.setErr(ctx, num, "") }
